@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valentine?</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #f9a8d4; /* pink background */
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .card {
+      background: white;
+      border: 6px solid #f472b6; /* pink border */
+      border-radius: 20px;
+      padding: 3rem 2rem;
+      text-align: center;
+      max-width: 400px;
+      width: 90%;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: #db2777;
+    }
+
+    p {
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+    }
+
+    .buttons {
+      position: relative;
+      height: 80px;
+    }
+
+    button {
+      border: none;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    #yesBtn {
+      padding: 1rem 2.5rem;
+      background: #ec4899;
+      color: white;
+      font-size: 1.3rem;
+      font-weight: bold;
+    }
+
+    #noBtn {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      padding: 0.5rem 1rem;
+      background: #e5e7eb;
+      color: #111;
+      font-size: 0.9rem;
+    }
+
+    #message {
+      margin-top: 2rem;
+      font-size: 1.5rem;
+      color: #db2777;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Margaret,</h1>
+    <p>will you be my valentine? 💖</p>
+
+    <div class="buttons">
+      <button id="yesBtn">YES 💘</button>
+      <button id="noBtn">no</button>
+    </div>
+
+    <div id="message">Yay!! 💕🥰</div>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const message = document.getElementById('message');
+
+    function launchConfetti() {
+      const duration = 2000;
+      const end = Date.now() + duration;
+
+      (function frame() {
+        const confetti = document.createElement('div');
+        confetti.style.position = 'fixed';
+        confetti.style.top = '-10px';
+        confetti.style.left = Math.random() * 100 + 'vw';
+        confetti.style.width = '10px';
+        confetti.style.height = '10px';
+        confetti.style.backgroundColor = ['#ec4899', '#f472b6', '#db2777', '#f9a8d4'][Math.floor(Math.random() * 4)];
+        confetti.style.opacity = '0.9';
+        confetti.style.transform = 'rotate(' + Math.random() * 360 + 'deg)';
+        confetti.style.borderRadius = '50%';
+        confetti.style.zIndex = '9999';
+        document.body.appendChild(confetti);
+
+        const fallDuration = Math.random() * 2000 + 1000;
+        confetti.animate([
+          { transform: 'translateY(0)' },
+          { transform: 'translateY(110vh)' }
+        ], {
+          duration: fallDuration,
+          easing: 'ease-in'
+        });
+
+        setTimeout(() => confetti.remove(), fallDuration);
+
+        if (Date.now() < end) {
+          requestAnimationFrame(frame);
+        }
+      })();
+    }
+
+    yesBtn.addEventListener('click', () => {
+      message.style.display = 'block';
+      launchConfetti();
+    });
+
+    // When they try to click "no", it turns into a yes
+    noBtn.addEventListener('mouseover', () => {
+      noBtn.textContent = 'YES 💘';
+      noBtn.style.background = '#ec4899';
+      noBtn.style.color = 'white';
+      noBtn.style.fontSize = '1.1rem';
+      noBtn.style.padding = '1rem 2.5rem';
+    });
+
+    noBtn.addEventListener('click', () => {
+      message.style.display = 'block';
+      launchConfetti();
+    });
+  </script>
+</body>
+</html>
